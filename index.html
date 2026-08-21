@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <script>window.SAICHENGYUN_PUBLIC_DEMO_MODE = true;</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1730" />
+    <title>赛程云 · 校运会同行体验版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260816-2" />
+  </head>
+  <body>
+    <div class="public-demo-notice" id="publicDemoNotice" hidden>
+      <b>同行体验版</b><span>仅使用虚构演示数据；请勿录入真实学生姓名、联系方式或其他个人信息。</span>
+    </div>
+    <div class="app-frame">
+      <aside class="sidebar" id="sidebar">
+        <button class="brand" data-view="wizard" aria-label="返回办赛向导">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>赛程云<small>SCHOOL SPORTS</small></span>
+        </button>
+
+        <div class="event-switcher">
+          <span>当前运动会</span>
+          <button id="eventSwitcher"><b id="sideEventName">2026 春季田径运动会</b><small id="sideEventMeta">第一中学 · 筹备中</small><em>⌄</em></button>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <p class="nav-caption admin-only">办赛工作</p>
+          <button class="nav-link admin-only active" data-view="wizard"><span>01</span>办赛向导</button>
+          <button class="nav-link admin-only" data-view="registrations"><span>02</span>报名管理 <b id="registrationBadge">2</b></button>
+          <button class="nav-link admin-only" data-view="orderbook"><span>03</span>秩序册</button>
+
+          <p class="nav-caption teacher-only hidden">班主任工作</p>
+          <button class="nav-link teacher-only hidden" data-view="teacher"><span>01</span>本班报名</button>
+          <button class="nav-link teacher-only hidden" data-view="teacher-summary"><span>02</span>报名确认单</button>
+        </nav>
+
+        <div class="scope-note admin-only">
+          <span>本期范围</span>
+          <p>报名 → 编排 → 秩序册</p>
+          <small>成绩录入等功能将在后续加入</small>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="save-state"><i></i><span><b>已自动保存</b><small>所有操作保存在本机演示数据中</small></span></div>
+          <button class="user-card" id="userButton"><span class="avatar" id="userAvatar">陈</span><span><b id="userName">陈老师</b><small id="userRole">赛事管理员 · 点击切换端口</small></span><em>⇄</em></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="打开导航">☰</button>
+          <div class="crumb" id="crumb"><span>运动会筹备</span><i>/</i><b>办赛向导</b></div>
+          <div class="top-actions">
+            <button class="quiet-button" id="helpButton">怎么使用？</button>
+            <button class="role-pill" id="rolePill"><i></i><span id="rolePillText">管理员端</span></button>
+          </div>
+        </header>
+        <div id="app" class="page-content" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+    <section class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div id="modalContent"></div>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+    <input id="importFile" type="file" accept=".csv" hidden />
+  <script src="app.js?v=20260816-2"></script>
+  </body>
+</html>
